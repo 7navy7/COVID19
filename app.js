@@ -31,6 +31,7 @@ slides.slice(1).forEach((slide, index) => {
   const number = index + 2;
   const article = element("article", "slide content-slide");
   article.id = `slide-${number}`;
+  article.dataset.pattern = String(number % 4);
   article.setAttribute("aria-labelledby", `heading-${number}`);
 
   const printBrand = element("div", "print-brand");
