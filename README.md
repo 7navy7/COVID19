@@ -2,7 +2,7 @@
 
 A static, ten-slide presentation shell for the Medical Biology project. Open `index.html` in a browser or publish the repository with GitHub Pages; no build or backend is required.
 
-Use the Previous and Next buttons, the left and right arrow keys, or the Slides menu to navigate. Overview shows all slides; Print / PDF opens the browser's print dialog with one slide per page.
+Use the Previous and Next buttons, the slide shortcuts, the left and right arrow keys, or the Slides menu to navigate. Overview shows all slides; Print / PDF opens the browser's print dialog with one slide per page. Pause motion turns off the visual animations, which also respect the device's reduced-motion preference.
 
 GitHub Pages can publish the repository root directly from the selected source branch. `.nojekyll` keeps the site as plain static files.
 

@@ -21,6 +21,7 @@
         <span class="logo-placeholder">Faculty of Medicine<br>logo</span>
       </div>
       <div class="header-actions">
+        <button class="text-button motion-toggle" id="motion-toggle" type="button">Pause motion</button>
         <button class="text-button" id="overview-toggle" type="button" aria-pressed="false">Overview</button>
         <button class="text-button print-button" id="print-button" type="button">Print / PDF</button>
         <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="slide-menu">
@@ -43,16 +44,21 @@
       <article class="slide title-slide" id="slide-1" aria-labelledby="title-heading">
         <div class="print-brand"><img class="university-logo" src="assets/king-abdulaziz-university.png" alt="King Abdulaziz University logo"><span>Faculty of Medicine logo placeholder</span></div>
         <div class="title-copy">
+          <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="title-logos" aria-label="University and faculty branding">
             <img class="university-logo" src="assets/king-abdulaziz-university.png" alt="King Abdulaziz University logo">
             <span class="logo-placeholder">Faculty of Medicine<br>logo</span>
           </div>
           <p class="eyebrow">MEDICAL BIOLOGY PHY101 <span> / </span> GROUP 23</p>
-          <h1 id="title-heading">COVID-19:<span> An Example of an Emerging Infectious Disease</span></h1>
+          <h1 id="title-heading" tabindex="-1">COVID-19:<span> An Example of an Emerging Infectious Disease</span></h1>
           <p class="title-description">A Medical Biology presentation</p>
           <div class="title-rule"></div>
           <p class="institution">King Abdulaziz University<br><strong>Faculty of Medicine</strong></p>
           <p class="metadata">Female Section <span>·</span> 1st Semester 2026–2027<br>Supervisor: Dr. Nuha Jumaa</p>
+          <div class="hero-actions">
+            <button class="hero-button" id="start-presentation" type="button">Start exploring <span aria-hidden="true">→</span></button>
+            <button class="hero-secondary" id="explore-slides" type="button">Explore slides <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
         <section class="team-card" aria-labelledby="team-heading">
           <p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p>
@@ -79,12 +85,14 @@
 
     <footer class="deck-footer">
       <div class="slide-count"><span id="current-number">01</span><span class="count-divider">/</span><span>10</span><span class="footer-label" id="current-label">Title &amp; overview</span></div>
+      <nav class="slide-steps" aria-label="Slide shortcuts" id="slide-steps"></nav>
       <div class="footer-controls">
         <span class="keyboard-hint">USE THE ARROW KEYS TO EXPLORE</span>
         <button class="nav-button previous" type="button" id="previous" aria-label="Previous slide"><span aria-hidden="true">←</span> <span>Previous</span></button>
         <button class="nav-button next" type="button" id="next" aria-label="Next slide"><span>Next</span> <span aria-hidden="true">→</span></button>
       </div>
     </footer>
+    <p class="sr-only" id="slide-announcement" aria-live="polite" aria-atomic="true"></p>
   </div>
 </body>
 </html>

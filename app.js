@@ -8,6 +8,9 @@ const overviewToggle = document.querySelector("#overview-toggle");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const slideLinks = document.querySelector("#slide-links");
+const slideSteps = document.querySelector("#slide-steps");
+const announcement = document.querySelector("#slide-announcement");
+const motionToggle = document.querySelector("#motion-toggle");
 const progress = document.querySelector(".progress-track");
 const progressFill = document.querySelector(".progress-fill");
 const currentNumber = document.querySelector("#current-number");
@@ -39,6 +42,7 @@ slides.slice(1).forEach((slide, index) => {
   content.append(element("p", "eyebrow", `${slide.category}  /  ${String(number).padStart(2, "0")}`));
   const heading = element("h2", "slide-title", slide.title);
   heading.id = `heading-${number}`;
+  heading.tabIndex = -1;
   content.append(heading, element("div", "title-rule"));
 
   const placeholder = element("div", "placeholder-card");
@@ -50,11 +54,20 @@ slides.slice(1).forEach((slide, index) => {
       ? "This activity will be added when its content is ready."
       : "Verified presentation content will be added here.";
   placeholder.append(element("p", "placeholder-description", description));
+  const browse = element("button", "browse-button", "Explore the deck  ↗");
+  browse.type = "button";
+  browse.addEventListener("click", () => {
+    setMenu(true);
+    slideLinks.querySelector("button").focus();
+  });
+  placeholder.append(browse);
   content.append(placeholder);
 
   const side = element("div", "slide-aside");
   side.setAttribute("aria-hidden", "true");
-  side.append(element("span", "aside-number", String(number).padStart(2, "0")), element("span", "aside-line"), element("span", "aside-caption", "MEDICAL BIOLOGY\nGROUP 23"));
+  const orbit = element("span", "section-orbit");
+  orbit.append(element("span", "orbit-core"), element("span", "orbit-ring"), element("span", "orbit-ring orbit-ring-alt"));
+  side.append(orbit, element("span", "aside-number", String(number).padStart(2, "0")), element("span", "aside-line"), element("span", "aside-caption", "MEDICAL BIOLOGY\nGROUP 23"));
   const openButton = element("button", "open-slide", "Open slide");
   openButton.type = "button";
   openButton.addEventListener("click", () => showSlide(number - 1));
@@ -75,6 +88,12 @@ slides.forEach((slide, index) => {
   });
   item.append(button);
   slideLinks.append(item);
+
+  const step = element("button", "step-button");
+  step.type = "button";
+  step.setAttribute("aria-label", `Slide ${index + 1}: ${slide.title}`);
+  step.addEventListener("click", () => showSlide(index));
+  slideSteps.append(step);
 });
 
 function setMenu(open) {
@@ -98,25 +117,42 @@ function render() {
     if (index === current) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   });
+  slideSteps.querySelectorAll("button").forEach((button, index) => {
+    if (index === current) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
   currentNumber.textContent = String(current + 1).padStart(2, "0");
   currentLabel.textContent = slides[current].title;
   progress.setAttribute("aria-valuenow", String(current + 1));
   progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
+  announcement.textContent = `Slide ${current + 1} of ${slides.length}: ${slides[current].title}`;
 }
 
 function showSlide(index) {
   if (index < 0 || index >= slides.length) return;
+  const moveFocus = slideElements.some(slide => slide.contains(document.activeElement));
   current = index;
   if (overview) setOverview(false);
   else render();
+  window.scrollTo(0, 0);
+  if (moveFocus) slideElements[current].querySelector("h1, h2").focus({ preventScroll: true });
   if (window.location.hash !== `#slide-${index + 1}`) {
     history.replaceState(null, "", `#slide-${index + 1}`);
   }
 }
 
 menuToggle.addEventListener("click", () => setMenu(slideMenu.hidden));
+document.querySelector("#start-presentation").addEventListener("click", () => showSlide(1));
+document.querySelector("#explore-slides").addEventListener("click", () => {
+  setMenu(true);
+  slideLinks.querySelector("button").focus();
+});
+motionToggle.addEventListener("click", () => {
+  const paused = document.body.classList.toggle("motion-paused");
+  motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
+});
 document.querySelector(".close-menu").addEventListener("click", () => {
   setMenu(false);
   menuToggle.focus();
