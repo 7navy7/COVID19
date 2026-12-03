@@ -55,8 +55,6 @@ h1 span { display: block; max-width: 590px; margin-top: 20px; font-size: .43em; 
 .institution { line-height: 1.5; font-size: 14px; }
 .metadata { margin-bottom: 0; color: #c3dfca; line-height: 1.8; font-size: 12px; }
 .team-card { align-self: stretch; position: relative; background: repeating-linear-gradient(135deg, transparent 0 48px, #b8ffbd08 49px 50px), radial-gradient(circle at 100% 0%, #3bba7750, transparent 48%), #103a2d; border-left: 1px solid #7fcd9b40; padding: clamp(50px, 7vw, 100px) 10%; display: flex; flex-direction: column; justify-content: center; }
-.team-card h2 { font-family: Georgia, serif; font-size: clamp(34px, 4vw, 57px); font-weight: 400; letter-spacing: -.04em; margin: 12px 0 8px; }
-.team-card h2 span { color: #adf27b; }
 .team-intro { color: #c3dfca; font-size: 12px; }
 .team-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 20px; list-style: none; padding: 25px 0; margin: 15px 0; border-top: 1px solid #56816b; border-bottom: 1px solid #56816b; }
 .team-list li { font-size: clamp(13px, 1.05vw, 16px); line-height: 1.65; }
@@ -171,7 +169,6 @@ h1 span { display: block; max-width: 590px; margin-top: 20px; font-size: .43em; 
   .team-card, .overview .team-card { padding: 12vh 8% 5vh; }
   .title-logos { display: none; }
   h1, .overview h1 { font-size: 50pt; }
-  .team-card h2 { font-size: 30pt; }
   .team-list { gap: 5px 12px; padding: 12px 0; }
   .team-list li { font-size: 10pt; }
   .content-slide, .overview .content-slide { padding: 18vh 10% 5vh; }
