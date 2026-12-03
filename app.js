@@ -38,10 +38,7 @@ slides.slice(1).forEach((slide, index) => {
   const universityLogo = element("img", "university-logo");
   universityLogo.src = "assets/king-abdulaziz-university.png";
   universityLogo.alt = "King Abdulaziz University logo";
-  const facultySlot = element("span", "logo-placeholder");
-  facultySlot.setAttribute("role", "img");
-  facultySlot.setAttribute("aria-label", "Faculty of Medicine logo not yet provided");
-  printBrand.append(universityLogo, facultySlot);
+  printBrand.append(universityLogo);
   const content = element("div", "slide-content");
   content.append(element("p", "eyebrow", `${slide.category}  /  ${String(number).padStart(2, "0")}`));
   const heading = element("h2", "slide-title", slide.title);
