@@ -8,7 +8,7 @@ GitHub Pages can publish the repository root directly from the selected source b
 
 ## Completing the presentation
 
-- The university logo supplied by the team is in `assets/`. Replace the labeled Faculty of Medicine logo placeholder when an approved faculty logo is available.
+- The university logo supplied by the team is in `assets/`. Replace the blank Faculty of Medicine logo slot when an approved faculty logo is available.
 - Add verified English-language content, interactive activities, individual contributions, and appropriate visual aids. Keep slides concise and readable.
 - Add citations for information and images, and at least three consistent Harvard-style references on the references slide. The current placeholders are not references.
 - Edit the slide labels in `data.js`, presentation structure in `index.html`, styling in `styles.css`, and navigation in `app.js`. All paths should remain relative for GitHub Pages.
