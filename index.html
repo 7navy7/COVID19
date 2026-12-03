@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1429">
+  <title>COVID-19 | Medical Biology</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="#slide-1" aria-label="Go to the title slide">
+        <span class="brand-mark" aria-hidden="true">23</span>
+        <span><strong>MEDICAL BIOLOGY</strong><small>GROUP 23 · PRESENTATION</small></span>
+      </a>
+      <div class="header-logos" aria-label="University and faculty branding">
+        <img class="university-logo" src="assets/king-abdulaziz-university.png" alt="King Abdulaziz University logo">
+        <span class="logo-placeholder">Faculty of Medicine<br>logo</span>
+      </div>
+      <div class="header-actions">
+        <button class="text-button" id="overview-toggle" type="button" aria-pressed="false">Overview</button>
+        <button class="text-button print-button" id="print-button" type="button">Print / PDF</button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="slide-menu">
+          <span aria-hidden="true">☰</span> Slides
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-track" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+      <div class="progress-fill"></div>
+    </div>
+
+    <aside class="slide-menu" id="slide-menu" aria-label="Slide navigation" hidden>
+      <div class="menu-heading"><div><span class="eyebrow">YOUR ROADMAP</span><h2>Explore the deck</h2></div>
+        <button class="close-menu" type="button" aria-label="Close slide navigation">×</button></div>
+      <nav aria-label="Jump to slide"><ol id="slide-links"></ol></nav>
+    </aside>
+
+    <main id="deck" aria-label="Presentation slides">
+      <article class="slide title-slide" id="slide-1" aria-labelledby="title-heading">
+        <div class="print-brand"><img class="university-logo" src="assets/king-abdulaziz-university.png" alt="King Abdulaziz University logo"><span>Faculty of Medicine logo placeholder</span></div>
+        <div class="title-copy">
+          <div class="title-logos" aria-label="University and faculty branding">
+            <img class="university-logo" src="assets/king-abdulaziz-university.png" alt="King Abdulaziz University logo">
+            <span class="logo-placeholder">Faculty of Medicine<br>logo</span>
+          </div>
+          <p class="eyebrow">MEDICAL BIOLOGY PHY101 <span> / </span> GROUP 23</p>
+          <h1 id="title-heading">COVID-19:<span> An Example of an Emerging Infectious Disease</span></h1>
+          <p class="title-description">A Medical Biology presentation</p>
+          <div class="title-rule"></div>
+          <p class="institution">King Abdulaziz University<br><strong>Faculty of Medicine</strong></p>
+          <p class="metadata">Female Section <span>·</span> 1st Semester 2026–2027<br>Supervisor: Dr. Nuha Jumaa</p>
+        </div>
+        <section class="team-card" aria-labelledby="team-heading">
+          <p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p>
+          <h2 id="team-heading">Meet the team<span>.</span></h2>
+          <p class="team-intro">Group 23 <span> / </span> Medical Biology</p>
+          <ol class="team-list" dir="rtl" lang="ar">
+            <li>ليان عبدالله جاسر العمري</li>
+            <li>مايا شان محمد أبو الكلم محمود</li>
+            <li>شهد محمد قتال بيرودي</li>
+            <li>ليندا سلطان ناصر القحطاني</li>
+            <li>ناهد معتصم صافي كتوعه</li>
+            <li>لمى سامي شيتان البشري</li>
+            <li>حنين عبدالله عنيت الله الحربي</li>
+            <li>بيان عدنان بن عبدالرزاق العوض</li>
+            <li>ريتال محمد عمر قطب</li>
+            <li>ماريا عبدالله بن عصام غباشي</li>
+          </ol>
+          <p class="contributions">Individual contributions <span> / </span> coming soon</p>
+        </section>
+        <button class="open-slide" type="button">Open slide</button>
+      </article>
+      <noscript><p class="no-script">Enable JavaScript to view and navigate the complete presentation.</p></noscript>
+    </main>
+
+    <footer class="deck-footer">
+      <div class="slide-count"><span id="current-number">01</span><span class="count-divider">/</span><span>10</span><span class="footer-label" id="current-label">Title &amp; overview</span></div>
+      <div class="footer-controls">
+        <span class="keyboard-hint">USE THE ARROW KEYS TO EXPLORE</span>
+        <button class="nav-button previous" type="button" id="previous" aria-label="Previous slide"><span aria-hidden="true">←</span> <span>Previous</span></button>
+        <button class="nav-button next" type="button" id="next" aria-label="Next slide"><span>Next</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
